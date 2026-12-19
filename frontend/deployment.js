@@ -20,5 +20,27 @@ window.DEPLOYMENTS = {
         "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
       ]
     }
+  },
+  "11155111": {
+    "network": "sepolia",
+    "chainId": 11155111,
+    "deployer": "0x7528b168cF12BAfF68B69D7929c05eAC43b4D235",
+    "admin": "0x7528b168cF12BAfF68B69D7929c05eAC43b4D235",
+    "RewardToken": "0x3Ad49166Fb910B43e777F8cBe0C11483E29a2fb2",
+    "AuthorRegistry": "0x85a0baCb1e8AFCd3C62C7Fbc3da890cB17792f87",
+    "CrowdfundingCampaigns": "0x3693c70d8f3F765e009046EC7bA809391d010845",
+    "constructorArgs": {
+      "RewardToken": [
+        "0x7528b168cF12BAfF68B69D7929c05eAC43b4D235"
+      ],
+      "AuthorRegistry": [
+        "0x7528b168cF12BAfF68B69D7929c05eAC43b4D235"
+      ],
+      "CrowdfundingCampaigns": [
+        "0x85a0baCb1e8AFCd3C62C7Fbc3da890cB17792f87",
+        "0x3Ad49166Fb910B43e777F8cBe0C11483E29a2fb2",
+        "0x7528b168cF12BAfF68B69D7929c05eAC43b4D235"
+      ]
+    }
   }
 };

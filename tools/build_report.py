@@ -401,22 +401,22 @@ P("Скрипт scripts/deploy.js приймає параметри зі змі�
 FIG("term-deploy-local", "Локальне розгортання контрактів")
 P("Розгортання в Sepolia виконується власником тестового гаманця (приватний ключ у звіті й репозиторії не "
   "зберігається). Адреси та посилання на верифікований код підставляються після розгортання:")
-d.add_paragraph("Адреси контрактів у Sepolia", style=d.styles["Table caption"])
+d.add_paragraph("Адреси контрактів у Sepolia (chainId 11155111)", style=d.styles["Table caption"])
 t = d.add_table(rows=4, cols=3)
 tbl = t._tbl
 tbl.remove(tbl.tblPr)
 tbl.insert(0, copy.deepcopy(tpl_tblPr))
-for ri, (nm, ph) in enumerate([("Контракт", ""), ("RewardToken", "[ВСТАВТЕ адресу та посилання Etherscan]"),
-                               ("AuthorRegistry", "[ВСТАВТЕ адресу та посилання Etherscan]"),
-                               ("CrowdfundingCampaigns", "[ВСТАВТЕ адресу та посилання Etherscan]")]):
-    cells = t.rows[ri].cells
-    for ci, txt in enumerate([nm, ph if ri else "Адреса в Sepolia", "Верифікований код" if ri == 0 else "[ВСТАВТЕ посилання]"]):
-        par = cells[ci].paragraphs[0]
+for ri, row in enumerate([("Контракт", "Адреса", "Верифікований код"),
+        ("RewardToken", "0x3Ad49166Fb910B43e777F8cBe0C11483E29a2fb2", "https://sepolia.etherscan.io/address/0x3Ad49166Fb910B43e777F8cBe0C11483E29a2fb2#code"),
+        ("AuthorRegistry", "0x85a0baCb1e8AFCd3C62C7Fbc3da890cB17792f87", "https://sepolia.etherscan.io/address/0x85a0baCb1e8AFCd3C62C7Fbc3da890cB17792f87#code"),
+        ("CrowdfundingCampaigns", "0x3693c70d8f3F765e009046EC7bA809391d010845", "https://sepolia.etherscan.io/address/0x3693c70d8f3F765e009046EC7bA809391d010845#code")]):
+    for ci, txt in enumerate(row):
+        par = t.rows[ri].cells[ci].paragraphs[0]
         par.style = d.styles["Cell"]
         run = par.add_run(txt)
-        if txt.startswith("[ВСТАВТЕ"):
-            run.font.highlight_color = WD_COLOR_INDEX.YELLOW
+        run.font.size = Pt(8) if ri else Pt(12)
 d.add_paragraph()
+P("Розгортання виконано з тестового гаманця 0x7528b168cF12BAfF68B69D7929c05eAC43b4D235; приватний ключ у звіті та репозиторії відсутній.")
 FIG("SEPOLIA-DEPLOY", "Розгортання у Sepolia (вивід deploy:sepolia)")
 FIG("SEPOLIA-ETHERSCAN", "Верифікований код контракту CrowdfundingCampaigns в Etherscan")
 
@@ -475,8 +475,8 @@ TABLE("self", "Таблиця самоперевірки обов’язкови
     ("G", "Газ і розгортання"),
     ["14", "Звіт про газ по функціях", YES, f"рисунок {fn('term-gas-before')}; таблиця {tn('gas')}"],
     ["15", "Щонайменше дві оптимізації з таблицею «до і після»", YES, f"таблиця {tn('opt')} (3 оптимізації)"],
-    ["16", "Скрипт розгортання; контракти розгорнуті локально і в Sepolia", "локально – так; Sepolia – див. примітку", f"scripts/deploy.js; рисунок {fn('term-deploy-local')}; [ВСТАВТЕ Sepolia: рисунок {fn('SEPOLIA-DEPLOY')}]"],
-    ["17", "Адреси контрактів і посилання на верифікований код наведені у звіті", TODO_, f"[ВСТАВТЕ після розгортання: підрозділ 3.9]"],
+    ["16", "Скрипт розгортання; контракти розгорнуті локально і в Sepolia", YES, f"scripts/deploy.js; рисунки {fn('term-deploy-local')}, {fn('SEPOLIA-DEPLOY')}"],
+    ["17", "Адреси контрактів і посилання на верифікований код наведені у звіті", YES, "підрозділ 3.9, таблиця адрес; рисунок " + fn("SEPOLIA-ETHERSCAN")],
     ("G", "Застосунок"),
     ["18", "Підключення MetaMask і перевірка мережі", YES, f"app.js (connect, setupContracts); рисунок {fn('ui-01-wrong-network')}"],
     ["19", "Читання стану, надсилання транзакцій із відображенням статусу, реакція на події", YES, f"підрозділ 3.10; рисунки {fn('ui-06-contributions')}, {fn('ui-10-reward-claimed')}"],
@@ -486,9 +486,7 @@ TABLE("self", "Таблиця самоперевірки обов’язкови
     ("G", "Додаткові завдання (достатньо двох)"),
     ["23", "Автоматичний запуск тестів, покриття і Slither на кожен коміт у GitHub Actions; інтерфейс викладено на хостинг", "частково", ".github/workflows/ci.yml (хостинг інтерфейсу – не виконано)"],
 ], [0.9, 8.0, 3.0, 4.6], center_cols=(0, 2))
-P("Примітка: пункти 16–17 стосуються мережі Sepolia. Для них потрібні особисті тестовий гаманець, test-ETH із крана, "
-  "RPC-адреса та ключ Etherscan, тому їх виконує власниця роботи за інструкцією з README; після цього "
-  "жовті поля в цьому звіті слід замінити на реальні адреси, посилання та скриншоти.")
+P("Примітка: контракти розгорнуто й верифіковано в Sepolia; на рисунках 3.25–3.27 потрібно вставити власні скриншоти (жовті поля).")
 p = P("Посилання на проєкт: ")
 r = p.add_run("[ВСТАВТЕ посилання на репозиторій GitHub]")
 r.font.highlight_color = WD_COLOR_INDEX.YELLOW
@@ -502,7 +500,7 @@ P("Атаку reentrancy відтворено на вразливій копії
   "місці. Slither дав 5 зауважень, жодне не є вразливістю (усі пояснено).")
 P(f"Оптимізація зберігання зменшила газ createCampaign із {sep(r0)} до {sep(r1)} ({pct(r0, r1)}), першого внеску – "
   f"з {sep(c0)} до {sep(c1)} ({pct(c0, c1)}), finalize – з {sep(B0['finalize'])} до {sep(B1['finalize'])}.")
-P("Обмеження: не виконано розгортання й верифікацію в Sepolia (потрібні особисті ключі); скриншоти інтерфейсу "
+P("Обмеження: інтерфейс у Sepolia не демонструвався з реальним MetaMask; скриншоти інтерфейсу "
   "зроблено в режимі розробки з імітацією MetaMask над локальною мережею; приватні дані в змінних private не "
   "є таємними, формула винагороди фіксована, а оракулів і аудиту в роботі немає.")
 
