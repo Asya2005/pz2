@@ -1,0 +1,114 @@
+﻿
+Version
+=======
+> solidity-coverage: v0.8.17
+
+Instrumenting for coverage...
+=============================
+
+> AuthorRegistry.sol
+> CrowdfundingCampaigns.sol
+> interfaces\IAuthorRegistry.sol
+> interfaces\IRewardToken.sol
+> RewardToken.sol
+
+Coverage skipped for:
+=====================
+
+> test\Rejecter.sol
+> vulnerable\ReentrancyAttacker.sol
+> vulnerable\VulnerableCampaigns.sol
+
+Compilation:
+============
+
+Compiled 21 Solidity files successfully (evm target: cancun).
+
+Network Info
+============
+> HardhatEVM: v2.30.0
+> network:    hardhat
+
+
+
+  Атака reentrancy на refund()
+    √ ВРАЗЛИВА версія: атака вдається, 11 ETH (внесок 1 ETH + 10 ETH чужих) викрадено (89ms)
+    √ ПРАВИЛЬНА версія: той самий сценарій провалюється, чужі кошти цілі (113ms)
+    √ ПРАВИЛЬНА версія: звичайний акаунт (не контракт) без проблем повертає свій внесок
+
+  CrowdfundingCampaigns: створення
+    √ createCampaign: зберігає дані, збільшує id, видає подію
+    √ createCampaign: не-автор і призупинений автор отримують NotAuthor
+    √ createCampaign: нульова ціль відхиляється
+    √ createCampaign: межі тривалості (1 година ... 90 днів)
+    √ createCampaign: межі довжини назви (1...100 байт)
+
+  CrowdfundingCampaigns: внески
+    √ contribute: оновлює суми, список вкладників і видає подію
+    √ contribute: повторний внесок того ж вкладника не дублює його в списку
+    √ contribute: нульова сума та неіснуюча кампанія відхиляються
+    √ contribute: остання секунда перед дедлайном проходить, у момент дедлайну — відмова
+    √ contribute: у фіналізовану кампанію внести не можна
+
+  CrowdfundingCampaigns: finalize
+    √ до дедлайну — CampaignNotEnded; з першої секунди після — Failed/Successful з подією
+    √ межа цілі: raised == goal -> Successful, goal - 1 wei -> Failed
+    √ повторний finalize і finalize неіснуючої кампанії відхиляються
+
+  CrowdfundingCampaigns: виплата автору
+    √ автор сам забирає кошти: баланс зростає, статус Paid, подія (77ms)
+    √ не автор кампанії й повторна виплата відхиляються
+    √ до finalize і для проваленої кампанії виплата неможлива; неіснуюча — CampaignNotFound
+    √ якщо автор — контракт без receive(), виплата відхиляється з TransferFailed
+
+  CrowdfundingCampaigns: повернення коштів
+    √ вкладник сам забирає рівно свій внесок; подія; контракт тримає чужі гроші (70ms)
+    √ повторне повернення й повернення без внеску — NothingToClaim
+    √ повернення неможливе для активної та успішної кампанії
+    √ вкладник-контракт без receive(): повернення відхиляється з TransferFailed
+
+  CrowdfundingCampaigns: винагорода токенами
+    √ claimReward: 1 wei внеску = 1000 одиниць CFR; подія; токени на балансі (72ms)
+    √ claimReward: повторно, без внеску, для активної та проваленої — відмова
+    √ claimReward працює і після того, як автор забрав кошти (статус Paid)
+
+  CrowdfundingCampaigns: аварійна зупинка
+    √ pause блокує створення, внески та виплату автору; refund залишається доступним (48ms)
+    √ pause/unpause доступні лише PAUSER_ROLE
+
+  CrowdfundingCampaigns: читання сторінками
+    √ getCampaigns: сторінки, остання неповна, вихід за межі (73ms)
+    √ getContributors: сторінки вкладників
+
+  CrowdfundingCampaigns: повний сценарій двох акаунтів
+    √ автор створює -> Alice і Bob вкладають -> успіх -> автор забирає -> вкладники отримують CFR
+
+  AuthorRegistry
+    √ register: зберігає профіль зі статусом Pending і видає подію
+    √ register: порожнє ім'я, задовге ім'я та повторна заявка відхиляються
+    √ approve: модератор видає роль AUTHOR_ROLE; не-модератор отримує відмову
+    √ approve: для незареєстрованої адреси та вже схваленої відхиляється
+    √ suspend: забирає роль; повторне схвалення повертає її
+    √ getAuthors: читання сторінками й вихід за межі
+
+  RewardToken
+    √ ERC-20: назва, символ, карбувати може лише MINTER_ROLE
+
+
+  39 passing (1s)
+
+----------------------------|----------|----------|----------|----------|----------------|
+File                        |  % Stmts | % Branch |  % Funcs |  % Lines |Uncovered Lines |
+----------------------------|----------|----------|----------|----------|----------------|
+ contracts\                 |      100 |     95.1 |      100 |      100 |                |
+  AuthorRegistry.sol        |      100 |      100 |      100 |      100 |                |
+  CrowdfundingCampaigns.sol |      100 |     93.9 |      100 |      100 |                |
+  RewardToken.sol           |      100 |      100 |      100 |      100 |                |
+ contracts\interfaces\      |      100 |      100 |      100 |      100 |                |
+  IAuthorRegistry.sol       |      100 |      100 |      100 |      100 |                |
+  IRewardToken.sol          |      100 |      100 |      100 |      100 |                |
+----------------------------|----------|----------|----------|----------|----------------|
+All files                   |      100 |     95.1 |      100 |      100 |                |
+----------------------------|----------|----------|----------|----------|----------------|
+
+> Istanbul reports written to ./coverage/ and ./coverage.json

@@ -1,0 +1,9 @@
+﻿createCampaign (назва 8 символів)            149881
+createCampaign (назва 100 байт)              223975
+contribute (перший внесок вкладника)         124141
+contribute (повторний внесок)                 45569
+contribute (новий вкладник, 2-й у списку)     89941
+finalize                                      54547
+withdrawFunds                                 46673
+claimReward                                   83103
+refund                                        37807

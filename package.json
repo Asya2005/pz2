@@ -1,0 +1,25 @@
+{
+  "name": "pz2",
+  "version": "1.0.0",
+  "description": "Краудфандинг із поверненням коштів: 3 смарт-контракти + dApp (ПЗ 2)",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "coverage": "hardhat coverage",
+    "gas": "node scripts/run-gas.js",
+    "abi": "node scripts/gen-abi.js",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "slither": "slither . --filter-paths \"node_modules|contracts/test|contracts/vulnerable\"",
+    "ui": "node scripts/serve.js"
+  },
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/contracts": "^5.6.1",
+    "dotenv": "^18.0.10",
+    "hardhat": "^2.30.0"
+  }
+}

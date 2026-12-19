@@ -1,0 +1,34 @@
+﻿'npx hardhat clean' running (wd: C:\Users\nasni\projects\pz2)
+'npx hardhat clean --global' running (wd: C:\Users\nasni\projects\pz2)
+'npx hardhat compile --force' running (wd: C:\Users\nasni\projects\pz2)
+slither : INFO:Detectors:
+At line:1 char:882
++ ...  --version; slither . --filter-paths "node_modules|contracts/test|con ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO:Detectors::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Detector: arbitrary-send-eth
+CrowdfundingCampaigns._send(address,uint256) (contracts/CrowdfundingCampaigns.sol#252-255) sends eth to arbitrary user
+	Dangerous calls:
+	- (ok,None) = to.call{value: amount}() (contracts/CrowdfundingCampaigns.sol#253)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destina
+tions
+INFO:Detectors:
+Detector: timestamp
+AuthorRegistry.register(string) (contracts/AuthorRegistry.sol#52-61) uses timestamp for comparisons
+	Dangerous comparisons:
+	- _authors[msg.sender].status != Status.None (contracts/AuthorRegistry.sol#56)
+CrowdfundingCampaigns.contribute(uint256) (contracts/CrowdfundingCampaigns.sol#115-131) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= c.deadline (contracts/CrowdfundingCampaigns.sol#120)
+CrowdfundingCampaigns.finalize(uint256) (contracts/CrowdfundingCampaigns.sol#135-145) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < c.deadline (contracts/CrowdfundingCampaigns.sol#139)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in CrowdfundingCampaigns._send(address,uint256) (contracts/CrowdfundingCampaigns.sol#252-255):
+	- (ok,None) = to.call{value: amount}() (contracts/CrowdfundingCampaigns.sol#253)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Slither:. analyzed (26 contracts with 102 detectors), 5 result(s) found
