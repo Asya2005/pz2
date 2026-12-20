@@ -74,7 +74,7 @@ FIGS = ["diagram-interaction", "diagram-states", "term-tests-1", "term-tests-2",
         "ui-05-error-zero-contribution", "ui-06-contributions", "ui-07-deadline-passed", "ui-08-finalized-successful",
         "ui-09-author-withdrawn", "ui-10-reward-claimed", "ui-11-failed-refund-available", "ui-12-refunded",
         "ui-13-paused-error", "SEPOLIA-DEPLOY", "SEPOLIA-ETHERSCAN", "SEPOLIA-UI"]
-TABS = ["roles", "usecases", "funcs", "gas", "opt", "slither", "tests", "self"]
+TABS = ["roles", "usecases", "funcs", "gas", "opt", "slither", "addr", "self"]
 fn = lambda k: f"3.{FIGS.index(k) + 1}"
 tn = lambda k: f"3.{TABS.index(k) + 1}"
 
@@ -147,10 +147,11 @@ def CODE(path, *names):
 
 def FIG(key, caption, width=16.0):
     if key.startswith("SEPOLIA"):
-        TODO(f"[ВСТАВТЕ СКРИНШОТ: {caption}]")
+        TODO(f"[ВСТАВТЕ СКРИНШОТ: {caption}]").paragraph_format.keep_with_next = True
         d.add_paragraph(f"Рисунок {fn(key)} – {caption}", style=d.styles["Figure caption"])
         return
     p = d.add_paragraph(style=d.styles["Picture"])
+    p.paragraph_format.keep_with_next = True
     p.add_run().add_picture(os.path.join(SCR, key + ".png"), width=Cm(width))
     d.add_paragraph(f"Рисунок {fn(key)} – {caption}", style=d.styles["Figure caption"])
 
@@ -401,7 +402,7 @@ P("Скрипт scripts/deploy.js приймає параметри зі змі�
 FIG("term-deploy-local", "Локальне розгортання контрактів")
 P("Розгортання в Sepolia виконується власником тестового гаманця (приватний ключ у звіті й репозиторії не "
   "зберігається). Адреси та посилання на верифікований код підставляються після розгортання:")
-d.add_paragraph("Адреси контрактів у Sepolia (chainId 11155111)", style=d.styles["Table caption"])
+d.add_paragraph(f"Таблиця {tn('addr')} – Адреси контрактів у Sepolia (chainId 11155111)", style=d.styles["Table caption"])
 t = d.add_table(rows=4, cols=3)
 tbl = t._tbl
 tbl.remove(tbl.tblPr)
